@@ -19,19 +19,24 @@ Your final will take place in a few different stages:
 ```
 myusername=""                         # set this to your username
 mynagiosserver=""                     # set this to your nagios server name
+mycactiserver=""                      # set this to your cacti server
+myreposerver=""                       # set this to your repo server
+mynagiosserverip=""                   # set this to the ip address of your nagios server
 
-generate_config.sh $1 $2
+generate_config.sh $1 $2              # code I gave you in a previous assignment that generates a nagios config
 
-gcloud compute copy-files $1.cfg nicolebade@nagios-b:/etc/nagios/conf.d
+gcloud compute copy-files $1.cfg $myusername@$mynagiosserver:/etc/nagios/conf.d
 
-# Note: I had to add user my gcloud user to group nagios using usermod -a -G nagios $myusername on my nagios server in order to make this work.
-# I also had to chmod 770 /etc/nagios/conf.d
+                                      # note: I had to add user my gcloud user to group nagios using usermod -a -G nagios $myusername on my nagios server in order to make this work.
+                                      # I also had to chmod 770 /etc/nagios/conf.d
 
-configsstatus=$( gcloud compute ssh $myusername@$mynagiosserver \
+configsstatus=$( \
+gcloud compute ssh $myusername@$mynagiosserver \
 "sudo /usr/sbin/nagios -v /etc/nagios/nagios.cfg" \
-| grep "Things look okay - No serious problems")
+| grep "Things look okay - No serious problems" \
+)
 
-if [ -z "$configstatus" ]; then 
+if [[ $configstatus ]]; then 
    gcloud compute ssh $myusername@$mynagiosserver "sudo systemctl restart nagios"
    echo "$1 has been added to nagios."
 else
@@ -39,7 +44,17 @@ else
    exit 1;
 fi
 
+# (I'll throw the cacti code in here in a bit)
 
+```
+
+   * You will need to add to the script above to perform the following actions on all your instances once they're spun up.  You can also include this in the install script of each instance if you want, or run it in a for loop against all your instances after.
+      * Add your local yum repository to each instance
+      * install nrpe, nagios-plugins-all, and nti-320-plugins on all instances
+      * modify /etc/nagios/nrpe.cfg to include your nagios server address: 
+```
+sed -i 's/allowed_hosts=127.0.0.1/allowed_hosts=127.0.0.1,$mynagiosserverip/g' /etc/nagios/nrpe.cfg
+```
 
 ### Testing stage
 
