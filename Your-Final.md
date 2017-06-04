@@ -55,7 +55,17 @@ fi
 ```
 sed -i 's/allowed_hosts=127.0.0.1/allowed_hosts=127.0.0.1,$mynagiosserverip/g' /etc/nagios/nrpe.cfg
 ```
+      * enable and start NRPE
+
 
 ### Testing stage
 
-   * 
+   * for testing purposes, you will need to have a script that allows you to ssh into every machine on your network and execute an arbitrary command.  I recommend a for loop around gcloud ssh $myusername@$i "sudo remote command"
+   * for testing purposes, you will need to have a script that allows you to SCP files to every machine on your network.
+   * We will add the custom monitors to our ldap, nfs, postgres and django machines via nagios.
+   * We'll test to make sure the plugins accurately reflect the state of the services.
+
+
+### Done!  That's it!  PIZZA
+
+I have separated some of these steps into assignments for you.  Please complete them before class on Thursday.
