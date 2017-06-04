@@ -14,7 +14,7 @@ Your final will take place in a few different stages:
 
 ### Deploy stage
 
-   * Deploy your NFS, Postgres, Logserver, Django Server and LDAP server from last quarter using the script from your final along with the monitoring and trending for that server.  A simple way to do this is to add the following lines to your bash or python script:
+   * Deploy your NFS, Postgres, Logserver, Django Server and LDAP server from last quarter using the script from your final along with the monitoring and trending for that server.  A simple way to do this is to add the following lines to your bash or python deployment script:
 
 ```
 myusername=""                         # set this to your username
