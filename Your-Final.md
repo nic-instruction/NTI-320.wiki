@@ -14,4 +14,33 @@ Your final will take place in a few different stages:
 
 ### Deploy stage
 
+   * Deploy your NFS, Postgres, Logserver, Django Server and LDAP server from last quarter using the script from your final along with the monitoring and trending for that server.  A simple way to do this is to add the following lines to your bash or python script:
+
+```
+myusername=""                         # set this to your username
+mynagiosserver=""                     # set this to your nagios server name
+
+generate_config.sh $1 $2
+
+gcloud compute copy-files $1.cfg nicolebade@nagios-b:/etc/nagios/conf.d
+
+# Note: I had to add user my gcloud user to group nagios using usermod -a -G nagios $myusername on my nagios server in order to make this work.
+# I also had to chmod 770 /etc/nagios/conf.d
+
+configsstatus=$( gcloud compute ssh $myusername@$mynagiosserver \
+"sudo /usr/sbin/nagios -v /etc/nagios/nagios.cfg" \
+| grep "Things look okay - No serious problems")
+
+if [ -z "$configstatus" ]; then 
+   gcloud compute ssh $myusername@$mynagiosserver "sudo systemctl restart nagios"
+   echo "$1 has been added to nagios."
+else
+   echo "There was a problem with the nagios config, please log into $mynagiosserver and run /usr/sbin/nagios -v /etc/nagios/nagios.cfg to figure out where the problem is"; 
+   exit 1;
+fi
+
+
+
+### Testing stage
+
    * 
