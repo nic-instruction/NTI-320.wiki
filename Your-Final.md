@@ -30,7 +30,7 @@ gcloud compute copy-files $1.cfg $myusername@$mynagiosserver:/etc/nagios/conf.d
                                       # note: I had to add user my gcloud user to group nagios using usermod -a -G nagios $myusername on my nagios server in order to make this work.
                                       # I also had to chmod 770 /etc/nagios/conf.d
 
-configsstatus=$( \
+configstatus=$( \
 gcloud compute ssh $myusername@$mynagiosserver \
 "sudo /usr/sbin/nagios -v /etc/nagios/nagios.cfg" \
 | grep "Things look okay - No serious problems" \
